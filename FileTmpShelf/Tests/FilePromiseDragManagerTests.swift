@@ -269,7 +269,7 @@ final class FilePromiseDragManagerTests: XCTestCase {
             .appendingPathComponent("copy-fail.txt")
 
         var notifyCount = 0
-        let manager = makeCrossVolumeManager(item: item) { _ in notifyCount += 1 }
+        let manager = makeCrossVolumeManager(item: item, onMoveCompleted: { _ in notifyCount += 1 })
         let result = moveAndNotify(manager, to: dest)
 
         guard case .failure = result else {

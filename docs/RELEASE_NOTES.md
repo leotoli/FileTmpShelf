@@ -1,5 +1,15 @@
 # FileTmpShelf Release Notes
 
+## 未发布 — macOS 27 兼容
+
+- **macOS 27 (Golden Gate) 适配**：改用 Xcode 27.2 / macOS 27.2 SDK 构建，Debug/Release 均零编译警告，101 项测试全通过
+- **修复货架切换菜单的 ✓ 标记消失**：macOS 27 起链接 27 SDK 的应用默认隐藏菜单项 symbol 图标，当前货架的勾选标记改为强制「标题 + 图标」
+- **保持面板观感不变**：关闭 macOS 26+ 的滚动边缘效果，避免系统渐变模糊切过自绘半透明面板的条目区
+- **最低系统要求不变**：仍为 macOS 13.0+，同一份 arm64 二进制覆盖 macOS 13–27
+- 工程 `LastUpgradeCheck` 对齐 Xcode 27，打开工程不再提示更新推荐设置；测试 target 部署目标调至 14.0 以消除 XCTest 链接警告（不影响 app 本体）
+
+---
+
 ## v0.1.2 — 交互增强 + 稳定性（2026-08-28）
 
 ### 新功能

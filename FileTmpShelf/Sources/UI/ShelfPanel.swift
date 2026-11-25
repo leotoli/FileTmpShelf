@@ -476,6 +476,10 @@ struct ShelfPanelView: View {
                 } label: {
                     if shelf.id == model.selectedShelfID {
                         Label(shelf.name, systemImage: "checkmark")
+                            // macOS 27 起，链接 27 SDK 的 app 默认隐藏菜单项 symbol 图标
+                            // （macOS 27 Release Notes：NSMenu / SwiftUI 菜单项图片默认隐藏）。
+                            // 当前货架的「✓」是菜单项的唯一状态指示，必须显式要求标题+图标并排。
+                            .labelStyle(.titleAndIcon)
                     } else {
                         Text(shelf.name)
                     }
@@ -551,6 +555,7 @@ struct ShelfPanelView: View {
                     }
                     .padding(10)
                 }
+                .modifier(HideScrollEdgeEffect())
                 selectionHint
             }
         }
@@ -913,5 +918,24 @@ struct ShelfItemView: View {
                     lineWidth: 1.5
                 )
         )
+    }
+}
+
+/// 关闭 macOS 26+ 的滚动边缘效果（scroll edge effect）。
+///
+/// 背景：系统从 macOS 26 起给 `ScrollView`/`NSScrollView` 的内容边缘叠加一层渐变模糊，
+/// 且 macOS 27 Release Notes 明确「无可见滚动条时也会显示该效果」——本面板正是
+/// `showsIndicators: false` 的横向滚动区。面板是自绘 `.ultraThinMaterial` + 16pt 圆角
+/// 的紧凑浮动窗口，系统边缘渐变会切过条目图标与文字，破坏自定义材质的一致性。
+/// 显式关闭后，macOS 13–15 的原有观感在 macOS 26/27 上保持不变。
+///
+/// 若后续要做 Liquid Glass 化面板（玻璃边缘本来就该承接滚动淡出），删掉这一处即可回退。
+private struct HideScrollEdgeEffect: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(macOS 26.0, *) {
+            content.scrollEdgeEffectHidden(true)
+        } else {
+            content
+        }
     }
 }

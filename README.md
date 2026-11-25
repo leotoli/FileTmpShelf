@@ -27,6 +27,8 @@
 ## 系统要求
 
 - **macOS 13.0 (Ventura) 或更高**
+  - 已在 **macOS 27 (Golden Gate)** + Xcode 27.2 / macOS 27.2 SDK 上完成构建与全量测试验证
+  - 最低部署目标仍为 13.0：兼容 macOS 13–27，不为新系统牺牲旧系统用户
 - **仅 Apple Silicon（M 系列芯片）**：原生 arm64 二进制，不支持 Intel Mac
 - 无沙盒限制，不依赖「辅助功能」权限（全局快捷键基于 Carbon RegisterEventHotKey）
 
@@ -88,6 +90,9 @@
 - 仅 Apple Silicon（M 系列），不支持 Intel Mac
 
 ## 开发
+
+需要 **Xcode 27+**（Swift 6.4 工具链，macOS 27 SDK）。工程文件由 XcodeGen 从 `project.yml` 生成，
+`project.yml` 是唯一事实源；`MACOSX_DEPLOYMENT_TARGET` 保持 `13.0`（测试 target 为 `14.0`，跟随 XCTest）。
 
 ```bash
 cd FileTmpShelf && xcodegen generate   # 项目变更后必跑

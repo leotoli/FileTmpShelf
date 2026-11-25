@@ -114,7 +114,6 @@ final class FilePromiseDragView: NSView {
 
         var managers: [FilePromiseDragManager] = []
         var draggingItems: [NSDraggingItem] = []
-        let dragIDs = Set(dragTargets.map(\.id))
         for (index, target) in dragTargets.enumerated() {
             // 每个 promise 一个 manager；Finder 兑现（writePromiseToURL 成功）时
             // 按整批 id 移除货架条目。
