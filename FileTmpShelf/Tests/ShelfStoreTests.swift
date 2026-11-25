@@ -165,6 +165,39 @@ final class ShelfStoreTests: XCTestCase {
         XCTAssertFalse(items[0].isCloudPlaceholder)
     }
 
+    /// 沙盒支持：bookmark 必须落盘，运行时解析出的 resolvedURL 不能落盘
+    func testItemEncodesBookmarkButNotResolvedURL() throws {
+        let bookmark = Data([0x01, 0x02, 0x03])
+        var item = ShelfItem(
+            path: "/tmp/bookmarked.txt",
+            displayName: "bookmarked.txt",
+            fileSize: 5,
+            sourceParentPath: "/tmp",
+            securityScopedBookmark: bookmark
+        )
+        item.resolvedURL = URL(fileURLWithPath: "/tmp/bookmarked.txt")
+
+        let encoded = try JSONEncoder().encode(item)
+        let json = try XCTUnwrap(String(data: encoded, encoding: .utf8))
+        XCTAssertTrue(json.contains("securityScopedBookmark"), "bookmark 必须持久化")
+        XCTAssertFalse(json.contains("resolvedURL"), "运行时 URL 不得落盘")
+
+        let decoded = try JSONDecoder().decode(ShelfItem.self, from: encoded)
+        XCTAssertEqual(decoded.securityScopedBookmark, bookmark)
+        XCTAssertNil(decoded.resolvedURL, "resolvedURL 总从 nil 开始，由加载时解析填充")
+    }
+
+    /// 兼容旧数据 / 非沙盒构建：没有 bookmark 字段的条目仍能解码
+    func testItemWithoutBookmarkFieldDecodes() throws {
+        let legacyJSON = """
+        [{"id":"11111111-1111-1111-1111-111111111111","path":"/tmp/no-bookmark.txt","displayName":"no-bookmark.txt","fileSize":1,"sourceParentPath":"/tmp","addedAt":0,"isCloudPlaceholder":false,"isDirectory":false}]
+        """
+        let items = try JSONDecoder().decode([ShelfItem].self, from: Data(legacyJSON.utf8))
+        XCTAssertEqual(items.count, 1)
+        XCTAssertNil(items[0].securityScopedBookmark)
+        XCTAssertFalse(items[0].hasSecurityScopedBookmark)
+    }
+
     /// 符号链接：指向存在目标的链接可挂载，displayName 用链接自身名称，大小取目标文件大小
     func testSymbolicLinkMount() async throws {
         let store = ShelfStore(storageURL: tempDir.appendingPathComponent("shelf-symlink.json"))

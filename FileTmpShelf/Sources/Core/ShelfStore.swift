@@ -13,8 +13,17 @@ struct ShelfItem: Identifiable, Codable, Equatable {
     var isCloudPlaceholder: Bool // iCloud 占位文件（未下载）
     var isDirectory: Bool     // 是否为目录（V3 文件夹支持）
 
+    /// security-scoped bookmark（沙盒下跨重启访问源文件所需）。
+    /// 非沙盒（dmg 分发）下创建失败时为 nil，行为退回「只存路径」。
+    var securityScopedBookmark: Data?
+
+    /// 运行时解析出的已授权 URL（由 ShelfStore 在加载时填充，不持久化）。
+    /// 文件被外部移动后，bookmark 能跟踪到新位置，此时它与 `path` 不同。
+    var resolvedURL: URL?
+
     private enum CodingKeys: String, CodingKey {
         case id, path, displayName, fileSize, sourceParentPath, addedAt, isCloudPlaceholder, isDirectory
+        case securityScopedBookmark
     }
 
     init(
@@ -25,7 +34,8 @@ struct ShelfItem: Identifiable, Codable, Equatable {
         sourceParentPath: String,
         addedAt: Date = Date(),
         isCloudPlaceholder: Bool = false,
-        isDirectory: Bool = false
+        isDirectory: Bool = false,
+        securityScopedBookmark: Data? = nil
     ) {
         self.id = id
         self.path = path
@@ -35,6 +45,8 @@ struct ShelfItem: Identifiable, Codable, Equatable {
         self.addedAt = addedAt
         self.isCloudPlaceholder = isCloudPlaceholder
         self.isDirectory = isDirectory
+        self.securityScopedBookmark = securityScopedBookmark
+        self.resolvedURL = nil
     }
 
     /// 向后兼容解码：旧数据（V1/V2）无 `isDirectory` 字段 → 默认 false。
@@ -49,6 +61,35 @@ struct ShelfItem: Identifiable, Codable, Equatable {
         addedAt = try c.decode(Date.self, forKey: .addedAt)
         isCloudPlaceholder = try c.decodeIfPresent(Bool.self, forKey: .isCloudPlaceholder) ?? false
         isDirectory = try c.decodeIfPresent(Bool.self, forKey: .isDirectory) ?? false
+        securityScopedBookmark = try c.decodeIfPresent(Data.self, forKey: .securityScopedBookmark)
+        resolvedURL = nil
+    }
+
+    /// 显式编码：`resolvedURL` 是运行时状态，不落盘。
+    func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(id, forKey: .id)
+        try c.encode(path, forKey: .path)
+        try c.encode(displayName, forKey: .displayName)
+        try c.encode(fileSize, forKey: .fileSize)
+        try c.encode(sourceParentPath, forKey: .sourceParentPath)
+        try c.encode(addedAt, forKey: .addedAt)
+        try c.encode(isCloudPlaceholder, forKey: .isCloudPlaceholder)
+        try c.encode(isDirectory, forKey: .isDirectory)
+        try c.encodeIfPresent(securityScopedBookmark, forKey: .securityScopedBookmark)
+    }
+
+    /// 相等性只比较持久化字段：`resolvedURL` 随加载时机变化，不参与比较。
+    static func == (lhs: ShelfItem, rhs: ShelfItem) -> Bool {
+        lhs.id == rhs.id
+            && lhs.path == rhs.path
+            && lhs.displayName == rhs.displayName
+            && lhs.fileSize == rhs.fileSize
+            && lhs.sourceParentPath == rhs.sourceParentPath
+            && lhs.addedAt == rhs.addedAt
+            && lhs.isCloudPlaceholder == rhs.isCloudPlaceholder
+            && lhs.isDirectory == rhs.isDirectory
+            && lhs.securityScopedBookmark == rhs.securityScopedBookmark
     }
 
     /// 从文件 URL 构建条目（不复制文件本体）
@@ -93,7 +134,12 @@ struct ShelfItem: Identifiable, Codable, Equatable {
         )
     }
 
-    var fileURL: URL { URL(fileURLWithPath: path) }
+    /// 优先使用已解析的授权 URL：沙盒下 bookmark 可能跟踪到文件的新位置，
+    /// 此时它比记录时的 `path` 更准；未解析时退回路径。
+    var fileURL: URL { resolvedURL ?? URL(fileURLWithPath: path) }
+
+    /// 是否持有 security-scoped bookmark（沙盒下跨重启访问的前提条件）。
+    var hasSecurityScopedBookmark: Bool { securityScopedBookmark != nil }
 
     /// 文件当前是否可达（iCloud 占位仅剩 .icloud 存根，视为不可达）
     var isReachable: Bool {
@@ -162,7 +208,7 @@ actor ShelfStore {
 
     /// 全部货架的条目总数（设置页「清除所有货架」确认文案用）
     var totalItemCount: Int {
-        if let legacyFileURL {
+        if legacyFileURL != nil {
             return items.count
         }
         return shelfMetas.reduce(0) { $0 + readItems(from: shelfFileURL(for: $1.id)).count }
@@ -189,8 +235,12 @@ actor ShelfStore {
     /// 切换当前货架：加载该货架条目
     func selectShelf(id: UUID) {
         guard shelfMetas.contains(where: { $0.id == id }) else { return }
+        // 切换货架：先释放旧货架持有的访问 extend，否则反复切换会累积授权
+        items.forEach { releaseAccess(for: $0) }
         currentID = id
         items = readItems(from: shelfFileURL(for: id))
+        // 沙盒下新货架的条目同样需要解析 bookmark 才能访问
+        resolveBookmarks()
         logUnreachable()
     }
 
@@ -239,7 +289,7 @@ actor ShelfStore {
 
     /// 清空全部货架的条目（保留货架本身）。单文件模式即 removeAll。
     func clearAllShelves() {
-        if let legacyFileURL {
+        if legacyFileURL != nil {
             items = []
             persist()
             return
@@ -270,9 +320,13 @@ actor ShelfStore {
         var mounted = 0
         var knownPaths = Set(items.map { $0.fileURL.standardizedFileURL.path })
         for url in urls {
-            if let item = ShelfItem.make(from: url) {
+            if var item = ShelfItem.make(from: url) {
                 let path = item.fileURL.standardizedFileURL.path
                 guard knownPaths.insert(path).inserted else { continue }
+                // 沙盒下必须持有 bookmark 才能在重启后继续访问源文件；
+                // 非沙盒进程里创建失败返回 nil，行为退回「只存路径」。
+                item.securityScopedBookmark = Self.makeBookmark(for: url)
+                item.resolvedURL = url
                 items.append(item)
                 mounted += 1
             } else {
@@ -291,11 +345,15 @@ actor ShelfStore {
     /// 批量移除条目（Delete 键移除选中等）：一次 persist
     func remove(ids: Set<UUID>) {
         guard !ids.isEmpty else { return }
+        for item in items where ids.contains(item.id) {
+            releaseAccess(for: item)
+        }
         items.removeAll { ids.contains($0.id) }
         persist()
     }
 
     func removeAll() {
+        items.forEach { releaseAccess(for: $0) }
         items.removeAll()
         persist()
     }
@@ -305,6 +363,9 @@ actor ShelfStore {
     @discardableResult
     func removeUnreachable() -> Int {
         let before = items.count
+        for item in items where !item.isReachable {
+            releaseAccess(for: item)
+        }
         items.removeAll { !$0.isReachable }
         persist()
         return before - items.count
@@ -321,6 +382,7 @@ actor ShelfStore {
     func load() {
         if let legacyFileURL {
             items = readItems(from: legacyFileURL)
+            resolveBookmarks()
             logUnreachable()
             return
         }
@@ -330,7 +392,61 @@ actor ShelfStore {
             return
         }
         items = readItems(from: shelfFileURL(for: currentID))
+        resolveBookmarks()
         logUnreachable()
+    }
+
+    /// 生成 app-scope 的 security-scoped bookmark。
+    /// 非沙盒进程（dmg 分发）里该调用可能失败 —— 失败返回 nil，行为退回「只存路径」。
+    static func makeBookmark(for url: URL) -> Data? {
+        try? url.bookmarkData(
+            options: [.withSecurityScope],
+            includingResourceValuesForKeys: nil,
+            relativeTo: nil
+        )
+    }
+
+    /// 解析 bookmark 并开启访问 —— 沙盒下跨重启恢复源文件权限的唯一途径。
+    /// 访问 extend 与条目生命周期一致：条目被移除时 stop（见 `releaseAccess`），
+    /// 其余随进程退出由系统回收。
+    private func resolveBookmarks() {
+        for idx in items.indices {
+            guard let data = items[idx].securityScopedBookmark else { continue }
+            var stale = false
+            do {
+                let url = try URL(
+                    resolvingBookmarkData: data,
+                    options: [.withSecurityScope],
+                    relativeTo: nil,
+                    bookmarkDataIsStale: &stale
+                )
+                let granted = url.startAccessingSecurityScopedResource()
+                if granted {
+                    items[idx].resolvedURL = url
+                    // 只在文件真的被移动时才改写记录路径。bookmark 解析会把 /var 展开成
+                    // /private/var（符号链接），这类差异必须解析后再比，否则会误判为"移动了"。
+                    let newPath = url.resolvingSymlinksInPath().standardizedFileURL.path
+                    let oldPath = URL(fileURLWithPath: items[idx].path)
+                        .resolvingSymlinksInPath().standardizedFileURL.path
+                    if newPath != oldPath {
+                        print("[ShelfStore] bookmark 跟踪到新位置: \(items[idx].path) → \(url.path)")
+                        items[idx].path = url.path
+                        items[idx].sourceParentPath = url.deletingLastPathComponent().path
+                    }
+                }
+                if stale, let fresh = Self.makeBookmark(for: url) {
+                    items[idx].securityScopedBookmark = fresh
+                }
+                print("[ShelfStore] bookmark \(granted ? "OK" : "DENIED") stale=\(stale) \(items[idx].displayName)")
+            } catch {
+                print("[ShelfStore] bookmark 解析失败 \(items[idx].displayName): \(error.localizedDescription)")
+            }
+        }
+    }
+
+    /// 释放条目的访问 extend（条目被移除/移动成功后调用）。
+    private func releaseAccess(for item: ShelfItem) {
+        item.resolvedURL?.stopAccessingSecurityScopedResource()
     }
 
     /// 多货架模式：读 registry；不存在时迁移旧 shelf.json 或初始化默认货架。
