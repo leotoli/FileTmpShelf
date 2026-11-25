@@ -1,12 +1,26 @@
 # FileTmpShelf Release Notes
 
-## 未发布 — macOS 27 兼容
+## v0.1.3 — macOS 27 兼容 + 面板修复（2026-11-25）
 
-- **macOS 27 (Golden Gate) 适配**：改用 Xcode 27.2 / macOS 27.2 SDK 构建，Debug/Release 均零编译警告，101 项测试全通过
+### 兼容
+
+- **macOS 27 (Golden Gate) 适配**：Xcode 27.2 / macOS 27.2 SDK 构建，Debug/Release 零编译警告，104 项测试全通过
 - **修复货架切换菜单的 ✓ 标记消失**：macOS 27 起链接 27 SDK 的应用默认隐藏菜单项 symbol 图标，当前货架的勾选标记改为强制「标题 + 图标」
 - **保持面板观感不变**：关闭 macOS 26+ 的滚动边缘效果，避免系统渐变模糊切过自绘半透明面板的条目区
 - **最低系统要求不变**：仍为 macOS 13.0+，同一份 arm64 二进制覆盖 macOS 13–27
-- 工程 `LastUpgradeCheck` 对齐 Xcode 27，打开工程不再提示更新推荐设置；测试 target 部署目标调至 14.0 以消除 XCTest 链接警告（不影响 app 本体）
+
+### 修复
+
+- **面板无法拖动**：面板内容是铺满窗口的 SwiftUI 视图，会消费鼠标按下事件，`isMovableByWindowBackground` 永远等不到「背景点击」。改为在顶部工具栏空白处提供拖动手柄
+- **放入文件后面板尺寸变化**：修正绘制顺序（先定尺寸再画背景），原本背景跟随内容高度，有条目时缩到约 158pt 再被居中，上下露出透明条
+- **放入文件后左下角变直角**：内容补圆角裁剪，避免条目区的矩形盖住面板圆角
+- **面板高度 204 → 160**：按「放入文件时」的紧凑高度统一两种状态，空态不再显得空旷
+- **条目区 header 下移**：内容不足时整个视图被居中，补撑满后 header 位置与空态一致
+
+### 安装
+
+- 从 [GitHub Releases](https://github.com/leotoli/FileTmpShelf/releases/latest) 下载 `FileTmpShelf-0.1.3.dmg`
+- 本版本已 **Developer ID 签名 + 公证**，正常安装无 Gatekeeper 拦截
 
 ---
 
