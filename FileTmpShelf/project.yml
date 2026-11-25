@@ -34,7 +34,7 @@ targets:
         PRODUCT_NAME: FileTmpShelf
         INFOPLIST_KEY_CFBundleDisplayName: FileTmpShelf
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
-        INFOPLIST_KEY_NSHumanReadableCopyright: ""
+        INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 leotoli"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: YES
         CURRENT_PROJECT_VERSION: 1
@@ -57,7 +57,7 @@ targets:
         PRODUCT_NAME: FileTmpShelfAppStore
         INFOPLIST_KEY_CFBundleDisplayName: FileTmpShelf
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
-        INFOPLIST_KEY_NSHumanReadableCopyright: ""
+        INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 leotoli"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: YES
         CURRENT_PROJECT_VERSION: 1
