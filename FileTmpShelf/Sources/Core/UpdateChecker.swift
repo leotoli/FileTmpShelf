@@ -1,3 +1,6 @@
+// App Store 版不允许应用内自更新（App Review 2.4.5(vii)）：
+// AppStore 构建配置下，整个更新检查模块不参与编译，也不会打包进二进制。
+#if !APPSTORE
 import Foundation
 
 /// 语义版本号（三段式 major.minor.patch），支持与 GitHub Release `tag_name` 比较。
@@ -114,3 +117,4 @@ enum UpdateChecker {
         }
     }
 }
+#endif

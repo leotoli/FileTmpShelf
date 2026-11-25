@@ -28,7 +28,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var panelController: ShelfPanelController?
     private var settingsWindow: NSWindow?
     /// 菜单栏「发现新版本」菜单项（启动静默检查发现新版时插入，防止重复插入）
+    /// App Store 版禁止应用内自更新（App Review 2.4.5(vii)），整条链路不编译
+    #if !APPSTORE
     private var updateMenuItem: NSMenuItem?
+    #endif
     private let settings = SettingsStore.shared
     private var settingsCancellable: AnyCancellable?
     private var lastHotKey: (keyCode: UInt32, modifiers: NSEvent.ModifierFlags)?
@@ -90,10 +93,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         // V4-1 手动更新：启动静默检查（每天最多 1 次），发现新版菜单栏插入提醒项
+        // App Store 版不允许应用内自更新（App Review 2.4.5(vii)）：更新由商店负责
+        #if !APPSTORE
         checkForUpdatesSilently()
+        #endif
     }
 
-    // MARK: - V4-1 手动更新
+    // MARK: - V4-1 手动更新（仅 dmg 分发版）
+
+    #if !APPSTORE
 
     /// 启动静默检查（节流：每天最多 1 次）。发现新版 → 菜单栏插入「发现新版本」项。
     /// 静默失败：无网络 / API 限流 / 无 Release 均不打扰用户（决策 1：菜单栏静默提醒）。
@@ -105,12 +113,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         UserDefaults.standard.set(Date(), forKey: key)
 
-        Task { [weak self] in
+        Task { @MainActor [weak self] in
             let result = await UpdateChecker.check(currentVersion: AppInfo.version())
+            guard let self else { return }
             if case .updateAvailable(_, let latest, let url) = result {
-                await MainActor.run {
-                    self?.showUpdateAvailable(latest: latest, releaseURL: url)
-                }
+                self.showUpdateAvailable(latest: latest, releaseURL: url)
             }
         }
     }
@@ -135,6 +142,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard let url = sender.representedObject as? URL else { return }
         NSWorkspace.shared.open(url)
     }
+
+    #endif
 
     private func registerHotKey(_ hotKey: HotKeyManager) {
         do {
@@ -391,6 +400,7 @@ struct SettingsView: View {
                     .buttonStyle(.link)
                     .help("在浏览器中打开 GitHub 仓库")
                 }
+                #if !APPSTORE
                 HStack {
                     Text("版本更新")
                     Spacer()
@@ -398,6 +408,15 @@ struct SettingsView: View {
                         .buttonStyle(.link)
                         .help("检查 GitHub Releases 是否有新版本")
                 }
+                #else
+                // App Store 版：更新由商店负责，不提供应用内检查（2.4.5(vii)）
+                HStack {
+                    Text("版本更新")
+                    Spacer()
+                    Text("由 App Store 更新")
+                        .foregroundStyle(.secondary)
+                }
+                #endif
                 Text("基于 MIT 许可证开源发布，源码见 GitHub 仓库。")
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -408,6 +427,7 @@ struct SettingsView: View {
         .onDisappear { stopRecording() }
     }
 
+    #if !APPSTORE
     /// 手动检查更新（V4-1）：请求 Releases API，用 NSAlert 展示结果。
     /// 有新版 → 「前往下载」打开 Releases 网页（决策 2）。
     private func checkForUpdates() {
@@ -438,6 +458,7 @@ struct SettingsView: View {
             }
         }
     }
+    #endif
 
     private var hotKeyLabel: String {
         HotKeyManager.displayString(keyCode: store.hotKeyKeyCode, modifiers: store.hotKeyModifiers)

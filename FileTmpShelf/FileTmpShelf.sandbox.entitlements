@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- App Store 版专用 entitlement。dmg 版不使用本文件。 -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<!-- 用户拖入/选择的文件可读写：拖入挂载、拖出真实移动都依赖它 -->
+	<key>com.apple.security.files.user-selected.read-write</key>
+	<true/>
+	<!-- app-scope bookmark：跨重启恢复对货架里源文件的访问 -->
+	<key>com.apple.security.files.bookmarks.app-scope</key>
+	<true/>
+	<!-- 更新检查已移除；保留网络客户端仅为将来可能的使用（如无则可删） -->
+	<key>com.apple.security.network.client</key>
+	<true/>
+</dict>
+</plist>

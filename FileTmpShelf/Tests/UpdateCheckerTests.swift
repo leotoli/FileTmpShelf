@@ -1,3 +1,4 @@
+#if !APPSTORE
 import XCTest
 @testable import FileTmpShelf
 
@@ -109,3 +110,4 @@ final class UpdateCheckerTests: XCTestCase {
         XCTAssertEqual(releaseURL.absoluteString, url)
     }
 }
+#endif

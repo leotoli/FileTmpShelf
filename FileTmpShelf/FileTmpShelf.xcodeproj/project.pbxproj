@@ -8,24 +8,38 @@
 
 /* Begin PBXBuildFile section */
 		0681C05447DBB7C5E652915C /* ShelfStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83C46347A255D1216C305A3A /* ShelfStoreTests.swift */; };
+		16CD44B1817CB6527C4A4AE2 /* ShelfPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A27EA80D449658D211B3FBA /* ShelfPanel.swift */; };
 		216C20CB2CE4CDBFE22B7290 /* AppEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E57C8BCA0B32BA03206EBDD /* AppEntry.swift */; };
+		2F0F5B6C0D31BD5A816D5F7E /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9645692CCD1842ECB2DF644 /* UpdateChecker.swift */; };
+		3AD2CE75465E70792523633F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A8A4AB89317ED8FBFA6D86FE /* PrivacyInfo.xcprivacy */; };
 		59AFEB7F53EDC92FE96C6C57 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9645692CCD1842ECB2DF644 /* UpdateChecker.swift */; };
+		5A60A02B4CFB1861AC9B2B81 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF572E60CE3601284F0010D8 /* SettingsStore.swift */; };
+		5BD2A9A3FC473CAE82A8BDFE /* AppEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E57C8BCA0B32BA03206EBDD /* AppEntry.swift */; };
 		674741E72C016208C6468037 /* HotKeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10127467ED0091A27C5F70EE /* HotKeyManager.swift */; };
+		6E085B3E824ADD30237735BC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A8A4AB89317ED8FBFA6D86FE /* PrivacyInfo.xcprivacy */; };
 		70BE5286D09C12BDD6A229B2 /* UpdateCheckerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 952DC7A7FEF50738DE8D12BE /* UpdateCheckerTests.swift */; };
+		79ED2C706F56ECA584BB706E /* HotKeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10127467ED0091A27C5F70EE /* HotKeyManager.swift */; };
 		7AE7C0A017A91DEB0E669F9F /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF572E60CE3601284F0010D8 /* SettingsStore.swift */; };
 		85CA99F9A8A1430F42FCA381 /* HotKeyManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38CEE07704E2657BC74F04DE /* HotKeyManagerTests.swift */; };
+		87734F8519CAB83F3FD96F0C /* FilePromiseDragView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4641C63984C722768BA0A616 /* FilePromiseDragView.swift */; };
 		8F21B4EA203EE2F8158025BE /* ShelfSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCB385A1537FF0991D404AC3 /* ShelfSelection.swift */; };
+		9C162BCCCF6B912E3B46463F /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C870C210AB0EC73A51282FE /* AppInfo.swift */; };
 		A6246BA65008393F91D0130D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0585069A996DF4E45FD85B5F /* Assets.xcassets */; };
 		AA436E06B046F23EFDA6D679 /* PanelPositionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39CFBB993D2DADA3873FCE8E /* PanelPositionStore.swift */; };
 		B1B01A976FB8B3480325FC41 /* FilePromiseDragView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4641C63984C722768BA0A616 /* FilePromiseDragView.swift */; };
 		B6EE6CD264DBF04592921ACC /* ShelfPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A27EA80D449658D211B3FBA /* ShelfPanel.swift */; };
 		B7D2A747289FEA6B9E4F5E64 /* SettingsStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86EA82CB2075785C6A88CCA7 /* SettingsStoreTests.swift */; };
+		BC235E512AF47F827FC7EB8E /* FilePromiseDragManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C67D7A27EC7ABBB4907960A2 /* FilePromiseDragManager.swift */; };
 		C18CC65737B44657D9DB2600 /* ShelfStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1BCA0FCE8839EC24FA4E2C2 /* ShelfStore.swift */; };
 		C4F7D11D20C3830883E38375 /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C870C210AB0EC73A51282FE /* AppInfo.swift */; };
 		C546CD0CFFC5B6887DEB488F /* FilePromiseDragManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B076B2C2AE0F822E1ACD5FFE /* FilePromiseDragManagerTests.swift */; };
+		C6AD6E98F44C3CEA40986DF2 /* ShelfStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1BCA0FCE8839EC24FA4E2C2 /* ShelfStore.swift */; };
 		D7125777FE2102787D34EF6D /* ShelfSelectionLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B778E02EC5A79A337242109E /* ShelfSelectionLogicTests.swift */; };
+		D91574F7F303E5B31A0CA69A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0585069A996DF4E45FD85B5F /* Assets.xcassets */; };
+		DCAE086875C25D91D968EE14 /* ShelfSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCB385A1537FF0991D404AC3 /* ShelfSelection.swift */; };
 		EAE3AEC651E897ED2DBAE503 /* ShelfPanelPositionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FDEA85D91521B55BCA13645 /* ShelfPanelPositionTests.swift */; };
 		FA5035EC50508580D41DA43D /* FilePromiseDragManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C67D7A27EC7ABBB4907960A2 /* FilePromiseDragManager.swift */; };
+		FE97BF8DD8C906B5A70FC0CA /* PanelPositionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39CFBB993D2DADA3873FCE8E /* PanelPositionStore.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -43,6 +57,7 @@
 		0FDEA85D91521B55BCA13645 /* ShelfPanelPositionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelfPanelPositionTests.swift; sourceTree = "<group>"; };
 		10127467ED0091A27C5F70EE /* HotKeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKeyManager.swift; sourceTree = "<group>"; };
 		23F5BF4565801A6475A6D3F0 /* FileTmpShelfTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FileTmpShelfTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		25AF291A18D4F39F3B678AC3 /* FileTmpShelfAppStore.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FileTmpShelfAppStore.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2E57C8BCA0B32BA03206EBDD /* AppEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEntry.swift; sourceTree = "<group>"; };
 		38CEE07704E2657BC74F04DE /* HotKeyManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKeyManagerTests.swift; sourceTree = "<group>"; };
 		39CFBB993D2DADA3873FCE8E /* PanelPositionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelPositionStore.swift; sourceTree = "<group>"; };
@@ -53,6 +68,7 @@
 		86EA82CB2075785C6A88CCA7 /* SettingsStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStoreTests.swift; sourceTree = "<group>"; };
 		952DC7A7FEF50738DE8D12BE /* UpdateCheckerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateCheckerTests.swift; sourceTree = "<group>"; };
 		9C870C210AB0EC73A51282FE /* AppInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInfo.swift; sourceTree = "<group>"; };
+		A8A4AB89317ED8FBFA6D86FE /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		B076B2C2AE0F822E1ACD5FFE /* FilePromiseDragManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilePromiseDragManagerTests.swift; sourceTree = "<group>"; };
 		B778E02EC5A79A337242109E /* ShelfSelectionLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelfSelectionLogicTests.swift; sourceTree = "<group>"; };
 		C1BCA0FCE8839EC24FA4E2C2 /* ShelfStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelfStore.swift; sourceTree = "<group>"; };
@@ -79,6 +95,7 @@
 				4F92B379EECF30061D76B89C /* App */,
 				EC9720760B9D311E2FFD3434 /* Core */,
 				09F2DCECC266CD9EDBF12F9B /* UI */,
+				A8A4AB89317ED8FBFA6D86FE /* PrivacyInfo.xcprivacy */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -119,6 +136,7 @@
 			isa = PBXGroup;
 			children = (
 				508E07AE04884175876AD8ED /* FileTmpShelf.app */,
+				25AF291A18D4F39F3B678AC3 /* FileTmpShelfAppStore.app */,
 				23F5BF4565801A6475A6D3F0 /* FileTmpShelfTests.xctest */,
 			);
 			name = Products;
@@ -159,6 +177,24 @@
 			productReference = 508E07AE04884175876AD8ED /* FileTmpShelf.app */;
 			productType = "com.apple.product-type.application";
 		};
+		57943C1217094E8B015853F7 /* FileTmpShelfAppStore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2FA1B79033D890DE9738EA77 /* Build configuration list for PBXNativeTarget "FileTmpShelfAppStore" */;
+			buildPhases = (
+				48988ED24AF7E3ECEFC26F89 /* Sources */,
+				D361AE11A8006E4CE7223CC6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FileTmpShelfAppStore;
+			packageProductDependencies = (
+			);
+			productName = FileTmpShelfAppStore;
+			productReference = 25AF291A18D4F39F3B678AC3 /* FileTmpShelfAppStore.app */;
+			productType = "com.apple.product-type.application";
+		};
 		FFBF6C7BD9BC1EFFA617D8D9 /* FileTmpShelfTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 023123373EB1C7F3E089D42A /* Build configuration list for PBXNativeTarget "FileTmpShelfTests" */;
@@ -184,9 +220,12 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 2700;
 				TargetAttributes = {
 					2432B5837E1C00467C6F76ED = {
+						DevelopmentTeam = "";
+					};
+					57943C1217094E8B015853F7 = {
 						DevelopmentTeam = "";
 					};
 					FFBF6C7BD9BC1EFFA617D8D9 = {
@@ -209,6 +248,7 @@
 			projectRoot = "";
 			targets = (
 				2432B5837E1C00467C6F76ED /* FileTmpShelf */,
+				57943C1217094E8B015853F7 /* FileTmpShelfAppStore */,
 				FFBF6C7BD9BC1EFFA617D8D9 /* FileTmpShelfTests */,
 			);
 		};
@@ -220,12 +260,40 @@
 			buildActionMask = 2147483647;
 			files = (
 				A6246BA65008393F91D0130D /* Assets.xcassets in Resources */,
+				3AD2CE75465E70792523633F /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D361AE11A8006E4CE7223CC6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D91574F7F303E5B31A0CA69A /* Assets.xcassets in Resources */,
+				6E085B3E824ADD30237735BC /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		48988ED24AF7E3ECEFC26F89 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5BD2A9A3FC473CAE82A8BDFE /* AppEntry.swift in Sources */,
+				9C162BCCCF6B912E3B46463F /* AppInfo.swift in Sources */,
+				BC235E512AF47F827FC7EB8E /* FilePromiseDragManager.swift in Sources */,
+				87734F8519CAB83F3FD96F0C /* FilePromiseDragView.swift in Sources */,
+				79ED2C706F56ECA584BB706E /* HotKeyManager.swift in Sources */,
+				FE97BF8DD8C906B5A70FC0CA /* PanelPositionStore.swift in Sources */,
+				5A60A02B4CFB1861AC9B2B81 /* SettingsStore.swift in Sources */,
+				16CD44B1817CB6527C4A4AE2 /* ShelfPanel.swift in Sources */,
+				DCAE086875C25D91D968EE14 /* ShelfSelection.swift in Sources */,
+				C6AD6E98F44C3CEA40986DF2 /* ShelfStore.swift in Sources */,
+				2F0F5B6C0D31BD5A816D5F7E /* UpdateChecker.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		961851FF3DBE4DC27E87215A /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -269,6 +337,33 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		12FCA0B108CED82B0BEEB6E6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = YES;
+				CODE_SIGN_ENTITLEMENTS = FileTmpShelf.sandbox.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = FileTmpShelf;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filetmpshelf.appstore;
+				PRODUCT_NAME = FileTmpShelfAppStore;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) APPSTORE";
+			};
+			name = Debug;
+		};
 		27AF55E4D7F9DF5CFAC4D53C /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -302,6 +397,7 @@
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.filetmpshelf.tests;
 				SDKROOT = macosx;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FileTmpShelf.app/Contents/MacOS/FileTmpShelf";
@@ -319,9 +415,37 @@
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.filetmpshelf.tests;
 				SDKROOT = macosx;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FileTmpShelf.app/Contents/MacOS/FileTmpShelf";
+			};
+			name = Release;
+		};
+		987FE0E0A35165042A2E71AF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = YES;
+				CODE_SIGN_ENTITLEMENTS = FileTmpShelf.sandbox.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = FileTmpShelf;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filetmpshelf.appstore;
+				PRODUCT_NAME = FileTmpShelfAppStore;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) APPSTORE";
 			};
 			name = Release;
 		};
@@ -487,6 +611,15 @@
 			buildConfigurations = (
 				68FE3B8C3BDA799259AD0E3A /* Debug */,
 				954BEB90F18556A5096C05EF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2FA1B79033D890DE9738EA77 /* Build configuration list for PBXNativeTarget "FileTmpShelfAppStore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				12FCA0B108CED82B0BEEB6E6 /* Debug */,
+				987FE0E0A35165042A2E71AF /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
