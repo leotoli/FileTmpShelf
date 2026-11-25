@@ -264,7 +264,7 @@ final class ShelfPanelController: NSObject {
 
     private func createPanel() {
         let newPanel = ShelfPanel(
-            contentRect: NSRect(x: 0, y: 0, width: 520, height: 204),
+            contentRect: NSRect(x: 0, y: 0, width: 520, height: 160),
             styleMask: [.borderless, .nonactivatingPanel],
             backing: .buffered,
             defer: false
@@ -402,8 +402,17 @@ struct ShelfPanelView: View {
             content
         }
         .padding(12)
+        // 顺序很关键：必须先定死 520×204 再画背景。
+        // 反过来（原写法 .background(...).frame(520,204)）会让背景跟随内容的自然高度：
+        // 空态内容撑满所以看不出问题，一旦有条目，ScrollView 只占所需高度，
+        // 背景就缩到约 158pt 再被 frame 居中，上下露出透明条 —— 表现为「放文件后大小变了」。
+        .frame(width: 520, height: 160)
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        // 内容必须裁到圆角内：面板是 borderless 透明窗口，背景圆角只作用于绘制层，
+        // 一旦条目区（ScrollView）有内容，矩形背景会盖住左下/右下圆角，边缘变直角。
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         // 拖拽进入高亮（NotchNotes 参考）：边框提亮 + 柔和阴影
+        // 注意：overlay 在 clipShape 之后，描边才不会被裁掉一半
         .overlay {
             RoundedRectangle(cornerRadius: 16, style: .continuous)
                 .stroke(
@@ -417,7 +426,6 @@ struct ShelfPanelView: View {
             y: 6
         )
         .animation(.easeOut(duration: 0.15), value: model.isShelfDropTargeted)
-        .frame(width: 520, height: 204)
         // 注：空白点击清空选择不做 SwiftUI 手势（会干扰条目 overlay 点击，Bug3 教训）；
         // 如需空白清空，由面板背景 NSView 层处理（后续增强）。
     }
@@ -438,7 +446,10 @@ struct ShelfPanelView: View {
             }
             shelfSwitcher
             shelfManagementMenu
-            Spacer(minLength: 8)
+            // 面板唯一的拖动区：NSHostingView 铺满窗口会吞掉 mouseDown，
+            // `isMovableByWindowBackground` 实际拿不到事件，必须由这个把手显式发起拖动。
+            WindowDragHandle()
+                .frame(maxWidth: .infinity, minHeight: 16, maxHeight: 16)
             Text("\(model.items.count) 个文件")
                 .font(.system(size: 11, weight: .medium))
                 .foregroundStyle(.secondary)
@@ -556,8 +567,12 @@ struct ShelfPanelView: View {
                     .padding(10)
                 }
                 .modifier(HideScrollEdgeEffect())
+                Spacer(minLength: 0)
                 selectionHint
             }
+            // 撑满剩余高度：否则内容高度不足时整个 VStack 会被居中，
+            // header 随之下移，和空态对比就像「面板变矮了」。
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
 
@@ -918,6 +933,27 @@ struct ShelfItemView: View {
                     lineWidth: 1.5
                 )
         )
+    }
+}
+
+/// 面板拖动把手：显式发起窗口拖动。
+///
+/// 只靠 `isMovableByWindowBackground` 不够：面板的 contentView 是铺满窗口的
+/// `NSHostingView`，SwiftUI 会消费 mouseDown，窗口等不到「背景点击」，整块面板拖不动。
+/// 这个代表视图只做一件事——按住时调用 `performDrag`，其余交互（按钮、条目、滚动、
+/// 拖入拖出）仍由 SwiftUI 层处理。
+struct WindowDragHandle: NSViewRepresentable {
+    func makeNSView(context: Context) -> NSView { HandleView() }
+    func updateNSView(_ nsView: NSView, context: Context) {}
+
+    final class HandleView: NSView {
+        override func resetCursorRects() {
+            addCursorRect(bounds, cursor: .openHand)
+        }
+
+        override func mouseDown(with event: NSEvent) {
+            window?.performDrag(with: event)
+        }
     }
 }
 
